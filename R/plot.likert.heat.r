@@ -8,6 +8,7 @@
 #' @param digits the number of significant digits to print.
 #' @param wrap width to wrap label text for non-grouped likert objects.
 #' @param ... currently unused.
+#' @param group.order item names in the desired top-to-bottom order.
 #' @seealso plot.likert
 #' @seealso likert.bar.plot
 #' @export
@@ -18,7 +19,8 @@ likert.heat.plot <- function(likert,
 							 text.size=4,
 							 digits = 2,
 							 wrap=50,
-							 ...) {
+							 ...,
+							 group.order=NULL) {
 	if(!is.null(likert$grouping)) {
 		stop('heat plots with grouping are not supported.')
 	}
@@ -35,6 +37,8 @@ likert.heat.plot <- function(likert,
 					 			')', sep=''),
 					 stringsAsFactors=FALSE)
 	results <- rbind(tmp, results)
+	item_limits <- rev(group.order)
+	item_breaks <- if(is.null(item_limits)) likert$results$Item else item_limits
 	
 	p <- ggplot(results, aes(x=Item, y=variable, fill=value, label=label)) + 
 		scale_y_discrete(limits=c('Mean (SD)', names(likert$results)[2:ncol(likert$results)]) ) +
@@ -47,8 +51,8 @@ likert.heat.plot <- function(likert,
 			 panel.grid.minor=element_blank(), 
 			 axis.ticks=element_blank(),
 			 panel.background=element_blank()) +
-		scale_x_discrete(breaks=likert$results$Item,
-			labels=label_wrap_mod(likert$results$Item, width=wrap))
+		scale_x_discrete(limits=item_limits, breaks=item_breaks,
+			labels=label_wrap_mod(item_breaks, width=wrap))
 	class(p) <- c('likert.heat.plot', class(p))
 	return(p)
 }

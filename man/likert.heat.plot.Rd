@@ -12,7 +12,8 @@ likert.heat.plot(
   text.size = 4,
   digits = 2,
   wrap = 50,
-  ...
+  ...,
+  group.order = NULL
 )
 }
 \arguments{
@@ -31,6 +32,8 @@ likert.heat.plot(
 \item{wrap}{width to wrap label text for non-grouped likert objects.}
 
 \item{...}{currently unused.}
+
+\item{group.order}{item names in the desired top-to-bottom order.}
 }
 \description{
 Internal method.
