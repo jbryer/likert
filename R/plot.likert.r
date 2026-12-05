@@ -52,7 +52,9 @@ plot.likert <- function(x, type=c('bar','heat','density'),
 							 group.order = group.order,
 							 ...)
 	} else if(type[1] == 'heat') {
-		p <- likert.heat.plot(x, legend.position=legend.position, ...)
+		item_order <- if(missing(group.order)) NULL else group.order
+		p <- likert.heat.plot(x, legend.position=legend.position,
+							  group.order=item_order, ...)
 	} else if(type[1] == 'density') {
 		p <- likert.density.plot(x, panel.arrange=panel.arrange,
 								 panel.strip.color=panel.strip.color,
