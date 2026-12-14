@@ -6,6 +6,7 @@ utils::globalVariables(c('value','Group','variable','low','Item','high',
                          'text.size','text.color', 'text.color.manual.pos',
                          'text.color.manual.neutral', 'text.color.manual.neg',
                          'plot.percent.high', 'plot.percent.neutral',
+                         'plot.percent.low.color', 'plot.percent.high.color',
                          'plot.percents','panel.strip.color', 'panel.arrange',
                          'legend.position','drop0trailing','zero.print','ylabel'))
 
@@ -155,12 +156,12 @@ likert.bar.plot <- function(l,
 			p <- p + geom_text(data=lsum, y=ymin, aes(x=Group, 
 	  						   label=paste0(prettyNum(low, digits=digits, drop0trailing=drop0trailing, zero.print=zero.print), '%'), 
 	  						   group=Item), 
-			  				   size=text.size, hjust=1, color=text.color)
+							size=text.size, hjust=1, color=plot.percent.low.color)
 		}
 		if(plot.percent.high) {
 			p <- p + geom_text(data=lsum, aes(x=Group, y=100, 
 							   label=paste0(prettyNum(high, digits=digits, drop0trailing=drop0trailing, zero.print=zero.print), '%'), 
-							   group=Item), size=text.size, hjust=-.2, color=text.color)			
+							group=Item), size=text.size, hjust=-.2, color=plot.percent.high.color)
 		}
 		if(plot.percent.neutral & l$nlevels %% 2 == 1 & include.center) {
 			if(centered) {
@@ -289,12 +290,12 @@ likert.bar.plot <- function(l,
 		if(plot.percent.low) {
 			p <- p + geom_text(data=lsum, y=ymin, aes(x=Item, 
 					  			label=paste0(prettyNum(low, digits=digits, drop0trailing=drop0trailing, zero.print=zero.print), '%')), 
-					  			size=text.size, hjust=1, color=text.color)
+								size=text.size, hjust=1, color=plot.percent.low.color)
 		}
 		if(plot.percent.high) {
 			p <- p + geom_text(data=lsum, y=100, aes(x=Item,
 				  			label=paste0(prettyNum(high, digits=digits, drop0trailing=drop0trailing, zero.print=zero.print), '%')), 
-				  			size=text.size, hjust=-.2, color=text.color)
+							size=text.size, hjust=-.2, color=plot.percent.high.color)
 		}
 		if(plot.percent.neutral & l$nlevels %% 2 == 1 & include.center & !plot.percents) {
 			if(centered) {
