@@ -37,6 +37,10 @@
 #' @param drop0trailing logical, indicating if trailing zeros, i.e., "0" after the decimal mark, should be removed
 #' @param zero.print logical, character string or NULL specifying if and how zeros should be formatted specially.
 #' @param ... included for future expansion.
+#' @param plot.percent.low.color color of the summary label for low responses.
+#'        Defaults to \code{text.color}.
+#' @param plot.percent.high.color color of the summary label for high responses.
+#'        Defaults to \code{text.color}.
 #'        
 #' @export
 likert.options <- function(
@@ -67,7 +71,9 @@ likert.options <- function(
 	digits = 2,
 	drop0trailing = FALSE,
 	zero.print = TRUE,
-	...
+	...,
+	plot.percent.low.color = text.color,
+	plot.percent.high.color = text.color
 ) {
 	opts <- list(
 		low.color = low.color,
@@ -77,6 +83,8 @@ likert.options <- function(
 		colors = colors,
 		plot.percent.low = plot.percent.low,
 		plot.percent.high = plot.percent.high,
+		plot.percent.low.color = plot.percent.low.color,
+		plot.percent.high.color = plot.percent.high.color,
 		plot.percent.neutral = plot.percent.neutral,
 		plot.percents = plot.percents,
 		text.size = text.size,

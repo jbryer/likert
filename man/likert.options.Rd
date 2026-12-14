@@ -32,7 +32,9 @@ likert.options(
   digits = 2,
   drop0trailing = FALSE,
   zero.print = TRUE,
-  ...
+  ...,
+  plot.percent.low.color = text.color,
+  plot.percent.high.color = text.color
 )
 }
 \arguments{
@@ -98,6 +100,12 @@ Possible values are \code{v} (vertical, the default), \code{h}
 \item{zero.print}{logical, character string or NULL specifying if and how zeros should be formatted specially.}
 
 \item{...}{included for future expansion.}
+
+\item{plot.percent.low.color}{color of the summary label for low responses.
+Defaults to \code{text.color}.}
+
+\item{plot.percent.high.color}{color of the summary label for high responses.
+Defaults to \code{text.color}.}
 }
 \description{
 This function specifies all the plotting options for Likert plots.
