@@ -90,7 +90,6 @@ likert.bar.plot <- function(l,
 		#l$results$Item <- label_wrap_mod(l$results$Item, width=wrap)
 		lsum$Item <- factor(lsum$Item,item_levels)
 		#names(l$items) <- label_wrap_mod(names(l$items), width=wrap)
-		lsum$Group <- label_wrap_mod(lsum$Group, width=wrap.grouping)
 		results <- l$results
 		results <- reshape2::melt(results, id=c('Group', 'Item'))
 		results$variable <- factor(results$variable, ordered=TRUE)
@@ -212,8 +211,12 @@ likert.bar.plot <- function(l,
 		} else if(panel.arrange == 'h') {
 			p <- p + facet_wrap(~ Item, nrow=1)
 		}
+		group_labels <- function(x) label_wrap_mod(x, width=wrap.grouping)
 		if(!missing(group.order)) {
-			p <- p + scale_x_discrete(limits=rev(group.order), drop=FALSE)
+			p <- p + scale_x_discrete(limits=rev(group.order), labels=group_labels,
+			                          drop=FALSE)
+		} else {
+			p <- p + scale_x_discrete(labels=group_labels)
 		}
 	} else { ##### No grouping #################################################
 		factor.mapping <- NULL
